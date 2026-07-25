@@ -14,6 +14,16 @@ export const levels = [
     title: '행동하지 않는 것도 행동입니다',
     hint: '해결하려 하지 않는 것이 해결 방법일 수 있습니다.',
   },
+  {
+    id: 4,
+    title: '순서는 사라져도 기억은 남습니다',
+    hint: '도형의 위치보다 빛나는 순서에 집중하세요.',
+  },
+  {
+    id: 5,
+    title: '진실은 하나뿐입니다',
+    hint: '각 버튼이 정답이라고 가정하고 참인 문장의 개수를 세어보세요.',
+  },
 ]
 
 export function getLevel(levelId) {

@@ -7,6 +7,8 @@ import { useGameProgress } from './hooks/useGameProgress.js'
 import LevelOne from './levels/LevelOne.jsx'
 import LevelTwo from './levels/LevelTwo.jsx'
 import LevelThree from './levels/LevelThree.jsx'
+import LevelFour from './levels/LevelFour.jsx'
+import LevelFive from './levels/LevelFive.jsx'
 import './App.css'
 
 function App() {
@@ -43,6 +45,20 @@ function App() {
     ),
     3: (
       <LevelThree
+        isCompleted={isCompleted}
+        onFail={() => failLevel(currentLevel)}
+        onComplete={() => completeLevel(currentLevel)}
+      />
+    ),
+    4: (
+      <LevelFour
+        isCompleted={isCompleted}
+        onFail={() => failLevel(currentLevel)}
+        onComplete={() => completeLevel(currentLevel)}
+      />
+    ),
+    5: (
+      <LevelFive
         isCompleted={isCompleted}
         onFail={() => failLevel(currentLevel)}
         onComplete={() => completeLevel(currentLevel)}
