@@ -136,6 +136,112 @@ h1 span {
   gap: clamp(2.5rem, 8vw, 4.5rem);
 }
 
+.level-two {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  padding-top: 1.5rem;
+}
+
+.level-two .puzzle-instruction {
+  font-size: clamp(1.3rem, 4vw, 2.25rem);
+}
+
+.escape-area {
+  position: relative;
+  width: 100%;
+  height: clamp(18rem, 42vh, 24rem);
+  overflow: hidden;
+  border: 1px dashed #32323a;
+  border-radius: 0.35rem;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0.012)),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 3rem,
+      rgba(255, 255, 255, 0.012) 3rem,
+      rgba(255, 255, 255, 0.012) calc(3rem + 1px)
+    );
+}
+
+.escape-button {
+  position: absolute;
+  min-width: 6.5rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.4rem;
+  border: 1px solid #a78bfa;
+  border-radius: 0.25rem;
+  color: #f5f3ff;
+  background: #34275c;
+  box-shadow:
+    0 0.7rem 2rem rgba(20, 12, 43, 0.38),
+    inset 0 0 1.2rem rgba(167, 139, 250, 0.08);
+  font: inherit;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    left 140ms ease-out,
+    top 140ms ease-out,
+    border-color 120ms ease-out,
+    background 120ms ease-out;
+}
+
+.escape-button:hover:not(:disabled) {
+  border-color: #c4b5fd;
+  background: #40306d;
+}
+
+.escape-button:focus-visible {
+  border-color: var(--focus);
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  background: #273858;
+  box-shadow: 0 0 0 6px rgba(139, 183, 255, 0.13);
+}
+
+.virtual-keyboard {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding-top: 0.35rem;
+}
+
+.keycap-button {
+  min-width: 4.25rem;
+  padding: 0.65rem 0.8rem 0.75rem;
+  border: 1px solid #51515b;
+  border-bottom-width: 3px;
+  border-radius: 0.35rem;
+  color: #d4d4d8;
+  background: #1b1b20;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+  font-family: var(--mono-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.keycap-button--wide {
+  min-width: 6rem;
+}
+
+.keycap-button:hover:not(:disabled) {
+  border-color: #777783;
+  color: var(--soft-white);
+}
+
+.level-feedback {
+  min-height: 1.25rem;
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
 .puzzle-instruction {
   margin-bottom: 0;
   color: var(--soft-white);
@@ -266,7 +372,9 @@ h1 span {
 
 .primary-button:disabled,
 .red-button:disabled,
-.answer-word:disabled {
+.answer-word:disabled,
+.escape-button:disabled,
+.keycap-button:disabled {
   cursor: not-allowed;
   opacity: 0.48;
 }
@@ -352,10 +460,21 @@ button:focus-visible {
   .reset-button {
     align-self: flex-end;
   }
+
+  .escape-area {
+    height: max(19rem, 46vh);
+  }
+}
+
+@media (pointer: coarse), (max-width: 40rem) {
+  .virtual-keyboard {
+    display: flex;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress-track__value {
+  .progress-track__value,
+  .escape-button {
     transition: none;
   }
 }

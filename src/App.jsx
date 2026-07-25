@@ -5,6 +5,7 @@ import PuzzlePanel from './components/PuzzlePanel.jsx'
 import { getLevel, levels } from './data/levels.js'
 import { useGameProgress } from './hooks/useGameProgress.js'
 import LevelOne from './levels/LevelOne.jsx'
+import LevelTwo from './levels/LevelTwo.jsx'
 import './App.css'
 
 function App() {
@@ -27,6 +28,13 @@ function App() {
   const levelContent = {
     1: (
       <LevelOne
+        isCompleted={isCompleted}
+        onFail={() => failLevel(currentLevel)}
+        onComplete={() => completeLevel(currentLevel)}
+      />
+    ),
+    2: (
+      <LevelTwo
         isCompleted={isCompleted}
         onFail={() => failLevel(currentLevel)}
         onComplete={() => completeLevel(currentLevel)}

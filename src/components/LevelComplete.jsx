@@ -13,14 +13,15 @@ function LevelComplete({ hasNextLevel, onNextLevel }) {
             : '현재 공개된 모든 레벨을 완료했습니다.'}
         </p>
       </div>
-      <button
-        className="primary-button"
-        type="button"
-        onClick={onNextLevel}
-        disabled={!hasNextLevel}
-      >
-        다음 레벨
-      </button>
+      {hasNextLevel && (
+        <button
+          className="primary-button"
+          type="button"
+          onClick={onNextLevel}
+        >
+          다음 레벨
+        </button>
+      )}
     </section>
   )
 }
