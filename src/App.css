@@ -1,25 +1,327 @@
 .app-shell {
-  width: min(90vw, 48rem);
-  text-align: center;
+  width: min(100%, 68rem);
+  margin: 0 auto;
+}
+
+.game-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .eyebrow {
-  margin: 0 0 0.75rem;
-  color: #9ca3af;
-  font-size: 0.75rem;
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
 }
 
 h1 {
-  margin: 0;
-  font-size: clamp(2.75rem, 11vw, 6.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  margin-bottom: 0;
+  font-size: clamp(2rem, 6vw, 4.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.065em;
 }
 
-.intro {
-  margin: 1.5rem 0 0;
-  color: #d1d5db;
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
+h1 span {
+  color: var(--accent);
+}
+
+.level-progress {
+  width: min(16rem, 40vw);
+}
+
+.level-progress__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  color: var(--soft-white);
+  font-family: var(--mono-font);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.progress-track {
+  height: 3px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.progress-track__value {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 180ms ease-out;
+}
+
+.progress-summary {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-align: right;
+}
+
+.game-main {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(2rem, 7vw, 5rem) 0;
+}
+
+.puzzle-panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.025), transparent 45%),
+    var(--panel);
+  box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.28);
+}
+
+.puzzle-panel::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5rem;
+  height: 1px;
+  background: var(--accent);
+  content: '';
+}
+
+.puzzle-panel__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+}
+
+.puzzle-panel__topline p {
+  margin-bottom: 0;
+}
+
+.fail-count {
+  color: #c4c4ca;
+}
+
+.puzzle-panel h2 {
+  margin: 1.1rem 0 0;
+  color: #a1a1aa;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  font-weight: 500;
+}
+
+.puzzle-area {
+  display: grid;
+  min-height: clamp(17rem, 45vh, 26rem);
+  place-items: center;
+}
+
+.level-one {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2.5rem, 8vw, 4.5rem);
+}
+
+.puzzle-instruction {
+  margin-bottom: 0;
+  color: var(--soft-white);
+  font-size: clamp(1.45rem, 5vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  letter-spacing: -0.035em;
+}
+
+.answer-word {
+  padding: 0.08em 0.12em;
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  border-radius: 0.15em;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: text;
+}
+
+.answer-word:hover:not(:disabled) {
+  border-bottom-color: #57575f;
+}
+
+.red-button {
+  min-width: 10rem;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.6rem;
+  border: 1px solid #ff5a64;
+  border-radius: 0.25rem;
+  color: #fff;
+  background: #c81e2c;
+  box-shadow: 0 0.8rem 2.5rem rgba(200, 30, 44, 0.22);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.red-button:hover:not(:disabled) {
+  background: #db2635;
+}
+
+.hint-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+}
+
+.secondary-button,
+.primary-button {
+  border-radius: 0.2rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.secondary-button {
+  flex: none;
+  padding: 0.7rem 1rem;
+  border: 1px solid #44444d;
+  color: #d4d4d8;
+  background: transparent;
+}
+
+.secondary-button:hover {
+  border-color: #6b6b75;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.hint-message {
+  margin: 0;
+  color: #b9b9c1;
+  font-size: 0.9rem;
+}
+
+.hint-message span {
+  margin-right: 0.55rem;
+  color: var(--accent);
+}
+
+.complete-panel {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(106, 244, 184, 0.28);
+  background: rgba(46, 145, 104, 0.08);
+}
+
+.complete-panel__mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  border: 1px solid rgba(106, 244, 184, 0.55);
+  border-radius: 50%;
+  place-items: center;
+  color: var(--success);
+}
+
+.complete-panel__eyebrow {
+  margin-bottom: 0.2rem;
+  color: var(--success);
+}
+
+.complete-panel h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
+}
+
+.complete-panel p:last-child {
+  margin-bottom: 0;
+  color: #a1a1aa;
+  font-size: 0.85rem;
+}
+
+.primary-button {
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--soft-white);
+  color: #09090b;
+  background: var(--soft-white);
+}
+
+.primary-button:disabled,
+.red-button:disabled,
+.answer-word:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.game-footer {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 3rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: #55555e;
+  font-family: var(--mono-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (max-width: 40rem) {
+  .game-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .level-progress {
+    width: 100%;
+  }
+
+  .complete-panel {
+    grid-template-columns: auto 1fr;
+  }
+
+  .complete-panel .primary-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .hint-area {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .game-footer {
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.52rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-track__value {
+    transition: none;
+  }
 }
