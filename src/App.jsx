@@ -17,6 +17,7 @@ function App() {
     revealHint,
     completeLevel,
     goToLevel,
+    resetProgress,
   } = useGameProgress(levels.length)
 
   const level = getLevel(currentLevel)
@@ -31,6 +32,16 @@ function App() {
         onComplete={() => completeLevel(currentLevel)}
       />
     ),
+  }
+
+  const handleResetProgress = () => {
+    const shouldReset = window.confirm(
+      '모든 진행 상황과 기록을 초기화할까요?',
+    )
+
+    if (shouldReset) {
+      resetProgress()
+    }
   }
 
   return (
@@ -65,9 +76,18 @@ function App() {
       </main>
 
       <footer className="game-footer">
-        <span>OBSERVE</span>
-        <span>QUESTION</span>
-        <span>BREAK THE RULE</span>
+        <div className="game-footer__motto" aria-hidden="true">
+          <span>OBSERVE</span>
+          <span>QUESTION</span>
+          <span>BREAK THE RULE</span>
+        </div>
+        <button
+          className="reset-button"
+          type="button"
+          onClick={handleResetProgress}
+        >
+          진행 초기화
+        </button>
       </footer>
     </div>
   )

@@ -1,12 +1,10 @@
-import { useReducer } from 'react'
-
-const initialState = {
-  currentLevel: 1,
-  unlockedLevel: 1,
-  completedLevels: [],
-  failCounts: {},
-  hintUsed: {},
-}
+import { useEffect, useReducer, useRef } from 'react'
+import {
+  clearProgress,
+  createInitialProgress,
+  loadProgress,
+  saveProgress,
+} from '../data/progressStorage.js'
 
 function createGameProgressReducer(totalLevels) {
   return function gameProgressReducer(state, action) {
@@ -65,6 +63,9 @@ function createGameProgressReducer(totalLevels) {
           : state
       }
 
+      case 'reset-progress':
+        return createInitialProgress()
+
       default:
         return state
     }
@@ -74,8 +75,25 @@ function createGameProgressReducer(totalLevels) {
 export function useGameProgress(totalLevels) {
   const [state, dispatch] = useReducer(
     createGameProgressReducer(totalLevels),
-    initialState,
+    totalLevels,
+    loadProgress,
   )
+  const skipNextSave = useRef(false)
+
+  useEffect(() => {
+    if (skipNextSave.current) {
+      skipNextSave.current = false
+      return
+    }
+
+    saveProgress(state)
+  }, [state])
+
+  const resetProgress = () => {
+    skipNextSave.current = true
+    clearProgress()
+    dispatch({ type: 'reset-progress' })
+  }
 
   return {
     ...state,
@@ -83,5 +101,6 @@ export function useGameProgress(totalLevels) {
     revealHint: (levelId) => dispatch({ type: 'use-hint', levelId }),
     completeLevel: (levelId) => dispatch({ type: 'complete-level', levelId }),
     goToLevel: (levelId) => dispatch({ type: 'go-to-level', levelId }),
+    resetProgress,
   }
 }

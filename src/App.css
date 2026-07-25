@@ -273,14 +273,38 @@ h1 span {
 
 .game-footer {
   display: flex;
-  justify-content: center;
-  gap: clamp(1rem, 5vw, 3rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
+}
+
+.game-footer__motto {
+  display: flex;
+  gap: clamp(1rem, 5vw, 3rem);
   color: #55555e;
   font-family: var(--mono-font);
   font-size: 0.62rem;
   letter-spacing: 0.14em;
+}
+
+.reset-button {
+  flex: none;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #303038;
+  border-radius: 0.2rem;
+  color: #777781;
+  background: transparent;
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  border-color: #55555f;
+  color: #b0b0b8;
+  background: rgba(255, 255, 255, 0.025);
 }
 
 button:focus-visible {
@@ -314,9 +338,19 @@ button:focus-visible {
   }
 
   .game-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .game-footer__motto {
     justify-content: space-between;
     gap: 0.4rem;
     font-size: 0.52rem;
+  }
+
+  .reset-button {
+    align-self: flex-end;
   }
 }
 
