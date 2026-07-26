@@ -1,4 +1,5 @@
 import GameHeader from './components/GameHeader.jsx'
+import GameEnding from './components/GameEnding.jsx'
 import HintPanel from './components/HintPanel.jsx'
 import LevelComplete from './components/LevelComplete.jsx'
 import PuzzlePanel from './components/PuzzlePanel.jsx'
@@ -13,6 +14,7 @@ import LevelSix from './levels/LevelSix.jsx'
 import LevelSeven from './levels/LevelSeven.jsx'
 import LevelEight from './levels/LevelEight.jsx'
 import LevelNine from './levels/LevelNine.jsx'
+import LevelTen from './levels/LevelTen.jsx'
 import './App.css'
 
 function App() {
@@ -31,6 +33,7 @@ function App() {
   const level = getLevel(currentLevel)
   const isCompleted = completedLevels.includes(currentLevel)
   const nextLevel = getLevel(currentLevel + 1)
+  const isGameEnding = currentLevel === 10 && isCompleted
 
   const levelContent = {
     1: (
@@ -96,6 +99,16 @@ function App() {
         onComplete={() => completeLevel(currentLevel)}
       />
     ),
+    10: (
+      <LevelTen
+        isCompleted={isCompleted}
+        onFail={() => failLevel(currentLevel)}
+        onComplete={() => completeLevel(currentLevel)}
+        completedLevels={completedLevels}
+        failCounts={failCounts}
+        hintUsed={hintUsed}
+      />
+    ),
   }
 
   const hintPanel = (
@@ -125,23 +138,35 @@ function App() {
       />
 
       <main className="game-main">
-        <PuzzlePanel
-          levelNumber={currentLevel}
-          title={level.title}
-          failCount={failCounts[currentLevel] ?? 0}
-          utility={currentLevel === 6 ? hintPanel : null}
-        >
-          {levelContent[currentLevel]}
-        </PuzzlePanel>
+        {!isGameEnding && (
+          <>
+            <PuzzlePanel
+              levelNumber={currentLevel}
+              title={level.title}
+              failCount={failCounts[currentLevel] ?? 0}
+              utility={currentLevel === 6 ? hintPanel : null}
+            >
+              {levelContent[currentLevel]}
+            </PuzzlePanel>
 
-        {currentLevel !== 6 && hintPanel}
+            {currentLevel !== 6 && hintPanel}
+          </>
+        )}
 
-        {isCompleted && (
+        {isGameEnding ? (
+          <GameEnding
+            completedLevels={completedLevels}
+            failCounts={failCounts}
+            hintUsed={hintUsed}
+            totalLevels={levels.length}
+            onRestart={resetProgress}
+          />
+        ) : isCompleted ? (
           <LevelComplete
             hasNextLevel={Boolean(nextLevel)}
             onNextLevel={() => goToLevel(currentLevel + 1)}
           />
-        )}
+        ) : null}
       </main>
 
       <footer className="game-footer">

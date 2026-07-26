@@ -44,6 +44,11 @@ export const levels = [
     title: '규칙은 하나씩 오지 않습니다',
     hint: '정답을 판단한 다음, 마우스가 아닌 다른 입력 장치를 사용하세요.',
   },
+  {
+    id: 10,
+    title: '모든 규칙에는 흔적이 남습니다',
+    hint: '짝수 레벨의 기록을 레벨 번호가 낮은 순서대로 복원하세요.',
+  },
 ]
 
 export function getLevel(levelId) {
