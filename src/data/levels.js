@@ -29,6 +29,11 @@ export const levels = [
     title: '화면이 끝이라고 생각했나요',
     hint: '보이지 않는다는 것은 존재하지 않는다는 뜻이 아닙니다.',
   },
+  {
+    id: 7,
+    title: '방향은 믿을 수 없습니다',
+    hint: '목표가 있는 방향과 반대쪽으로 손을 움직여보세요.',
+  },
 ]
 
 export function getLevel(levelId) {

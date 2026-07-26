@@ -10,6 +10,7 @@ import LevelThree from './levels/LevelThree.jsx'
 import LevelFour from './levels/LevelFour.jsx'
 import LevelFive from './levels/LevelFive.jsx'
 import LevelSix from './levels/LevelSix.jsx'
+import LevelSeven from './levels/LevelSeven.jsx'
 import './App.css'
 
 function App() {
@@ -67,6 +68,13 @@ function App() {
     ),
     6: (
       <LevelSix
+        isCompleted={isCompleted}
+        onFail={() => failLevel(currentLevel)}
+        onComplete={() => completeLevel(currentLevel)}
+      />
+    ),
+    7: (
+      <LevelSeven
         isCompleted={isCompleted}
         onFail={() => failLevel(currentLevel)}
         onComplete={() => completeLevel(currentLevel)}
