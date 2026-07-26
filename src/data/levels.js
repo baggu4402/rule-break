@@ -24,6 +24,11 @@ export const levels = [
     title: '진실은 하나뿐입니다',
     hint: '각 버튼이 정답이라고 가정하고 참인 문장의 개수를 세어보세요.',
   },
+  {
+    id: 6,
+    title: '화면이 끝이라고 생각했나요',
+    hint: '보이지 않는다는 것은 존재하지 않는다는 뜻이 아닙니다.',
+  },
 ]
 
 export function getLevel(levelId) {

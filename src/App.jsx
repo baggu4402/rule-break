@@ -9,6 +9,7 @@ import LevelTwo from './levels/LevelTwo.jsx'
 import LevelThree from './levels/LevelThree.jsx'
 import LevelFour from './levels/LevelFour.jsx'
 import LevelFive from './levels/LevelFive.jsx'
+import LevelSix from './levels/LevelSix.jsx'
 import './App.css'
 
 function App() {
@@ -64,7 +65,22 @@ function App() {
         onComplete={() => completeLevel(currentLevel)}
       />
     ),
+    6: (
+      <LevelSix
+        isCompleted={isCompleted}
+        onFail={() => failLevel(currentLevel)}
+        onComplete={() => completeLevel(currentLevel)}
+      />
+    ),
   }
+
+  const hintPanel = (
+    <HintPanel
+      hint={level.hint}
+      isHintUsed={Boolean(hintUsed[currentLevel])}
+      onRequestHint={() => revealHint(currentLevel)}
+    />
+  )
 
   const handleResetProgress = () => {
     const shouldReset = window.confirm(
@@ -89,15 +105,12 @@ function App() {
           levelNumber={currentLevel}
           title={level.title}
           failCount={failCounts[currentLevel] ?? 0}
+          utility={currentLevel === 6 ? hintPanel : null}
         >
           {levelContent[currentLevel]}
         </PuzzlePanel>
 
-        <HintPanel
-          hint={level.hint}
-          isHintUsed={Boolean(hintUsed[currentLevel])}
-          onRequestHint={() => revealHint(currentLevel)}
-        />
+        {currentLevel !== 6 && hintPanel}
 
         {isCompleted && (
           <LevelComplete

@@ -1,4 +1,4 @@
-function PuzzlePanel({ levelNumber, title, failCount, children }) {
+function PuzzlePanel({ levelNumber, title, failCount, utility, children }) {
   return (
     <section className="puzzle-panel" aria-labelledby="puzzle-title">
       <div className="puzzle-panel__topline">
@@ -8,6 +8,7 @@ function PuzzlePanel({ levelNumber, title, failCount, children }) {
         </output>
       </div>
       <h2 id="puzzle-title">{title}</h2>
+      {utility && <div className="puzzle-panel__utility">{utility}</div>}
       <div className="puzzle-area">{children}</div>
     </section>
   )
