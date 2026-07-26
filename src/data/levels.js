@@ -34,6 +34,11 @@ export const levels = [
     title: '방향은 믿을 수 없습니다',
     hint: '목표가 있는 방향과 반대쪽으로 손을 움직여보세요.',
   },
+  {
+    id: 8,
+    title: '보이는 색과 읽히는 색은 다릅니다',
+    hint: '글자의 뜻을 묻는지, 글자에 입혀진 색을 묻는지 먼저 확인하세요.',
+  },
 ]
 
 export function getLevel(levelId) {
