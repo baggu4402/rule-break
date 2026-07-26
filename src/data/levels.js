@@ -39,6 +39,11 @@ export const levels = [
     title: '보이는 색과 읽히는 색은 다릅니다',
     hint: '글자의 뜻을 묻는지, 글자에 입혀진 색을 묻는지 먼저 확인하세요.',
   },
+  {
+    id: 9,
+    title: '규칙은 하나씩 오지 않습니다',
+    hint: '정답을 판단한 다음, 마우스가 아닌 다른 입력 장치를 사용하세요.',
+  },
 ]
 
 export function getLevel(levelId) {
